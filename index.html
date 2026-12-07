@@ -274,6 +274,12 @@ footer{color:var(--gris);font-size:13px;padding:0 0 48px;text-align:center}
   section{padding-top:72px}
 }
 
+.marca{display:flex;align-items:center;gap:10px}
+.marca img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.quien{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.quien img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--borde)}
+.quien b{display:block;font-size:16px}
+.quien span{color:var(--gris);font-size:14px}
 .portada>*,.trabajos>*,.lienzo>*,.servicios>*,.recursos>*,.videos>*,.oficio>*{min-width:0}
 video,img{max-width:100%}
 body{overflow-x:hidden}
@@ -309,11 +315,11 @@ body{overflow-x:hidden}
 </head>
 <body>
 <div class="envuelve">
-<nav><b>John Balcázar</b><span class="menu"><a href="#trabajos">Trabajos</a><a href="#soluciones">Soluciones</a><a href="#lienzo">Lienzo</a><a href="#recursos">Recursos gratis</a><a class="cta" href="mailto:johnbfoto@gmail.com?subject=Quiero%20trabajar%20con%20John">Hablemos</a></span></nav>
+<nav><b class="marca"><img src="img/john-cara.jpg" alt="John Balcázar" width="34" height="34">John Balcázar</b><span class="menu"><a href="#trabajos">Trabajos</a><a href="#soluciones">Soluciones</a><a href="#lienzo">Lienzo</a><a href="#recursos">Recursos gratis</a><a class="cta" href="mailto:johnbfoto@gmail.com?subject=Quiero%20trabajar%20con%20John">Hablemos</a></span></nav>
 
 <header class="portada">
   <div>
-    <span class="etiqueta">Estratega de marketing · Producción con IA</span>
+    <div class="quien"><img src="img/john-cara.jpg" alt="John Balcázar" width="64" height="64"><div><b>John Balcázar</b><span>Estratega de marketing · Producción con IA</span></div></div>
     <h1>Usa la IA para potenciar tu marca.<br><i>La estrategia la pongo yo.</i></h1>
     <p class="lema">Comerciales, anuncios y piezas de marca hechos con inteligencia artificial, con el oficio de 25 años en televisión. Para productoras y negocios que quieren producir más sin que se note barato.</p>
     <div class="botones">

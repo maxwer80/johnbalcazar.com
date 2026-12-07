@@ -273,23 +273,55 @@ footer{color:var(--gris);font-size:13px;padding:0 0 48px;text-align:center}
   .envuelve{padding:0 16px}
   section{padding-top:72px}
 }
+
+.portada>*,.trabajos>*,.lienzo>*,.servicios>*,.recursos>*,.videos>*,.oficio>*{min-width:0}
+video,img{max-width:100%}
+body{overflow-x:hidden}
+.etiqueta{max-width:100%;white-space:normal}
+.portada{grid-template-columns:1.25fr .75fr}
+.telefono{position:relative;justify-self:center;width:min(330px,80vw);aspect-ratio:9/16;border-radius:36px;padding:10px;background:linear-gradient(160deg,#2a3443,#0b0e13);box-shadow:0 40px 100px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08)}
+.telefono video{width:100%;height:100%;object-fit:cover;border-radius:28px;display:block;background:#000}
+.telefono .sello{position:absolute;left:-26px;bottom:42px;background:var(--hielo);color:var(--noche);font-size:13px;font-weight:700;padding:10px 14px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.telefono .sello span{display:block;font-weight:500;color:#4a5566;font-size:12px}
+.trabajos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 20px;margin-top:36px}
+.trabajo .marco{aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;border:1px solid var(--borde)}
+.trabajo video{width:100%;height:100%;object-fit:cover;display:block}
+.trabajo figcaption{padding:14px 4px 0}
+.trabajo small{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--azul)}
+.trabajo b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:28px;line-height:1.1;margin:6px 0}
+.trabajo p{color:var(--texto);font-size:15px}
+.trabajo span{display:inline-block;margin-top:10px;font-size:12px;color:var(--gris);border:1px solid var(--borde);border-radius:99px;padding:4px 10px}
+.oficio{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:36px;counter-reset:p}
+.ofi{background:var(--tinta);border:1px solid var(--borde);border-radius:18px;padding:22px}
+.ofi b{display:block;font-size:16px;margin:8px 0 6px}
+.ofi p{color:var(--gris);font-size:14px}
+.ofi i{font-style:normal;font-family:"Instrument Serif",serif;font-size:34px;color:var(--azul)}
+@media(max-width:860px){
+ .portada{grid-template-columns:minmax(0,1fr)}
+ .telefono{width:min(250px,66vw)}
+ .telefono .sello{left:-10px}
+ .trabajos{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+ .trabajo b{font-size:22px}
+ .trabajo p{display:none}
+ .oficio{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
 <div class="envuelve">
-<nav><b>John Balcázar</b><span class="menu"><a href="#soluciones">Soluciones</a><a href="#lienzo">Lienzo</a><a href="#recursos">Recursos gratis</a><a href="#trayectoria">Trayectoria</a><a class="cta" href="mailto:johnbfoto@gmail.com?subject=Quiero%20trabajar%20con%20John">Hablemos</a></span></nav>
+<nav><b>John Balcázar</b><span class="menu"><a href="#trabajos">Trabajos</a><a href="#soluciones">Soluciones</a><a href="#lienzo">Lienzo</a><a href="#recursos">Recursos gratis</a><a class="cta" href="mailto:johnbfoto@gmail.com?subject=Quiero%20trabajar%20con%20John">Hablemos</a></span></nav>
 
 <header class="portada">
   <div>
-    <span class="etiqueta">Estratega de marketing · Soluciones con IA</span>
+    <span class="etiqueta">Estratega de marketing · Producción con IA</span>
     <h1>Usa la IA para potenciar tu marca.<br><i>La estrategia la pongo yo.</i></h1>
-    <p class="lema">Soy John Balcázar, estratega de marketing y contenido con más de 25 años en televisión. Ayudo a productoras y negocios a usar la inteligencia artificial para producir más, más rápido y con un mensaje que de verdad conecta.</p>
+    <p class="lema">Comerciales, anuncios y piezas de marca hechos con inteligencia artificial, con el oficio de 25 años en televisión. Para productoras y negocios que quieren producir más sin que se note barato.</p>
     <div class="botones">
-      <a class="b1" href="mailto:johnbfoto@gmail.com?subject=Quiero%20trabajar%20con%20John">Hablemos de tu proyecto</a>
-      <a class="b2" href="#recursos">Recursos gratis</a>
+      <a class="b1" href="#trabajos">Ver trabajos</a>
+      <a class="b2" href="mailto:johnbfoto@gmail.com?subject=Quiero%20trabajar%20con%20John">Hablemos de tu proyecto</a>
     </div>
   </div>
-  <div class="foto"><img src="john.jpg" alt="John Balcázar, estratega de marketing y soluciones con inteligencia artificial" width="900" height="900"></div>
+  <div class="telefono"><video src="trabajos/reel.mp4" poster="trabajos/reel.jpg" autoplay muted loop playsinline></video><div class="sello">Todo hecho con IA<span>Dirigido y editado por John</span></div></div>
 </header>
 
 <div class="prueba">
@@ -300,17 +332,35 @@ footer{color:var(--gris);font-size:13px;padding:0 0 48px;text-align:center}
   <span><b>Higgsfield</b> · programa oficial de creadores</span>
 </div>
 
-<section id="enfoque">
-  <p class="kicker">Mi enfoque</p>
-  <h2>La IA es la herramienta. <i>La estrategia es la diferencia.</i></h2>
-  <div class="texto">
-    <p>Hoy cualquiera genera un video con IA. Lo difícil sigue siendo lo mismo de siempre: saber qué decir, a quién y por qué alguien se va a quedar mirando. Eso no lo hace una máquina. Eso lo aprendí en 25 años de televisión, donde cada segundo cuenta y nadie le regala atención a nadie.</p>
-    <p>Por eso trabajo al revés de la mayoría: primero entiendo a tu cliente (estudio comportamiento del consumidor e investigación de mercados) y después pongo la IA a trabajar para esa estrategia.</p>
+<section id="trabajos">
+  <p class="kicker">Trabajos</p>
+  <h2>Hecho con IA. <i>Pensado como en televisión.</i></h2>
+  <p class="texto">Cada pieza tiene guion, personajes que no cambian de cara, continuidad de plano a plano, sonido mezclado y una revisión antes de salir. Eso es lo que separa un video de IA de un comercial.</p>
+  <div class="trabajos">
+<figure class="trabajo"><div class="marco"><video src="trabajos/estratega.mp4" poster="trabajos/estratega.jpg" preload="none" playsinline controls></video></div>
+<figcaption><small>Comercial actuado · 90 s</small><b>Emprendedor vs. Estratega</b><p>Una mini serie de marca con dos personajes, diálogo y giro final. Guion, actuación y montaje con IA.</p><span>Guion · personajes IA · Lienzo</span></figcaption></figure>
+<figure class="trabajo"><div class="marco"><video src="trabajos/morai.mp4" poster="trabajos/morai.jpg" preload="none" playsinline controls></video></div>
+<figcaption><small>Producto que no existe · 32 s</small><b>MORAÍ</b><p>Una bebida inventada de cero: la lata, la marca y el comercial completo, hechos con IA.</p><span>Producto y marca con IA</span></figcaption></figure>
+<figure class="trabajo"><div class="marco"><video src="trabajos/bravia.mp4" poster="trabajos/bravia.jpg" preload="none" playsinline controls></video></div>
+<figcaption><small>Anuncio UGC · 25 s</small><b>Bravía, leggins de Medellín</b><p>Una creadora hecha con IA presenta el producto como en un video de cliente real.</p><span>Creadora hecha con IA</span></figcaption></figure>
+<figure class="trabajo"><div class="marco"><video src="trabajos/robo.mp4" poster="trabajos/robo.jpg" preload="none" playsinline controls></video></div>
+<figcaption><small>Anuncio con historia · 31 s</small><b>«El robo del celular»</b><p>Un anuncio que demuestra lo que vende: arranca con un gancho que nadie se salta.</p><span>Guion · Kling · Lienzo</span></figcaption></figure>
+<figure class="trabajo"><div class="marco"><video src="trabajos/implante.mp4" poster="trabajos/implante.jpg" preload="none" playsinline controls></video></div>
+<figcaption><small>Explicativo médico · 30 s</small><b>Así funciona un implante dental</b><p>Animación de nivel clínico para explicar un procedimiento sin un solo plano grabado.</p><span>Nano Banana · Seedance</span></figcaption></figure>
+<figure class="trabajo"><div class="marco"><video src="trabajos/hachiko.mp4" poster="trabajos/hachiko.jpg" preload="none" playsinline controls></video></div>
+<figcaption><small>Historia animada · 77 s</small><b>Hachiko</b><p>Una historia real contada en animación 3D, con emoción, ritmo y voz.</p><span>Seedance · voz IA</span></figcaption></figure>
   </div>
-  <div class="tres">
-    <div class="paso"><b>1. Entender</b><p>Qué siente tu cliente, qué lo detiene y qué lo hace decidir.</p></div>
-    <div class="paso"><b>2. Diseñar</b><p>El mensaje, los formatos y el flujo de trabajo con las herramientas correctas.</p></div>
-    <div class="paso"><b>3. Producir con IA</b><p>Más piezas, en menos tiempo, revisadas con criterio de televisión.</p></div>
+</section>
+
+<section id="oficio">
+  <p class="kicker">Cómo trabajo</p>
+  <h2>El oficio detrás de cada pieza.</h2>
+  <div class="oficio">
+    <div class="ofi"><i>1</i><b>Estrategia</b><p>Qué siente tu cliente, qué lo detiene y qué tiene que pasar en los primeros 3 segundos.</p></div>
+    <div class="ofi"><i>2</i><b>Guion y gancho</b><p>Una historia con causa y efecto, diálogos que suenan a tu país y un cierre que pide la acción.</p></div>
+    <div class="ofi"><i>3</i><b>Casting y mundo</b><p>Personajes, producto y lugares fijados con referencias antes de gastar en video.</p></div>
+    <div class="ofi"><i>4</i><b>Producción con IA</b><p>Escenas completas con continuidad, actuación dirigida y voz natural.</p></div>
+    <div class="ofi"><i>5</i><b>Montaje y revisión</b><p>Edición, sonido y color en Lienzo, con una revisión cuadro por cuadro antes de entregar.</p></div>
   </div>
 </section>
 
@@ -411,7 +461,7 @@ footer{color:var(--gris);font-size:13px;padding:0 0 48px;text-align:center}
   <p>Cuéntame qué produces o qué vendes y te digo cómo la IA puede ayudarte.</p>
   <div class="botones"><a class="b1" href="mailto:johnbfoto@gmail.com?subject=Quiero%20trabajar%20con%20John">Escríbeme: johnbfoto@gmail.com</a></div>
 </div>
-<footer>© 2026 John Balcázar · Estratega de marketing · Soluciones con inteligencia artificial para producciones y negocios · Bogotá, Colombia</footer>
+<footer>© 2026 John Balcázar · Estratega de marketing · Producción con inteligencia artificial para productoras y negocios · Bogotá, Colombia</footer>
 </div>
 </body>
 </html>

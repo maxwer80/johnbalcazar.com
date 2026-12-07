@@ -1,6 +1,21 @@
 # John Balcázar
 
-> John Balcázar (John Edison Balcázar) es comunicador social y estratega de contenido y marketing colombiano, radicado en Bogotá. Lleva más de 25 años en televisión: desde 2010 trabaja en Caracol Televisión, donde hoy es realizador senior y líder de realización digital de Noticias Caracol, y fue parte del equipo reconocido con el Premio Nacional de Periodismo Simón Bolívar 2022. Antes trabajó en Noti 5 y en Televicentro del Valle (Telepacífico), en Cali. Cursa la Maestría en Comportamiento del Consumidor e Investigación de Mercados en el Politécnico Grancolombiano. En su canal de YouTube (@JOHNBALCAZAR) enseña a crear anuncios, comerciales y contenido para redes con inteligencia artificial, y es creador pagado del programa oficial de creadores de Higgsfield.
+> John Balcázar (John Edison Balcázar) es estratega de marketing y contenido colombiano, radicado en Bogotá. Ayuda a productoras y negocios a usar la inteligencia artificial para potenciar su marca y producir más rápido, sin perder la estrategia: "la IA es la herramienta, la estrategia es la diferencia". Lleva más de 25 años en televisión; desde 2010 trabaja en Caracol Televisión, donde hoy es realizador senior y líder de realización digital de Noticias Caracol, y fue parte del equipo reconocido con el Premio Nacional de Periodismo Simón Bolívar 2022. Cursa la Maestría en Comportamiento del Consumidor e Investigación de Mercados en el Politécnico Grancolombiano. Desarrolló Lienzo, un editor de video que se edita hablando con la inteligencia artificial. Contacto: johnbfoto@gmail.com.
+
+## Soluciones que ofrece
+- Inteligencia artificial en el flujo de producción de productoras, canales y agencias.
+- Anuncios y comerciales hechos con IA para negocios, pensados desde la estrategia.
+- Estrategia de contenido con IA para marcas personales y empresas.
+- Talleres y asesoría para equipos de marketing y producción.
+
+## Lienzo
+Editor de video creado por John Balcázar. Se edita hablando con la IA: la persona pide el cambio con sus palabras y la IA lo hace en el proyecto; la IA ve lo que la persona tiene seleccionado; revisa el video antes de entregarlo (tomas mudas, música de golpe, cortes en mitad de una palabra, textos sobre caras); propone cambios que la persona aprueba. También se edita a mano.
+
+## Recursos gratis
+- [Clase gratis: El brief de tu negocio](https://curso.johnbalcazar.cloud/clase-gratis/)
+- [Guía de prompts para anuncios con IA](https://johnbalcazar.com/recursos/guia-de-prompts/)
+- [Lista de control: 20 puntos antes de publicar un anuncio con IA](https://johnbalcazar.com/recursos/lista-de-control/)
+- [Curso Mercadeo con IA para tu negocio](https://curso.johnbalcazar.cloud/)
 
 ## Trayectoria
 - 2021 – hoy: Realizador senior y líder de realización digital de Noticias Caracol, Caracol Televisión (Bogotá). Lidera un equipo creativo de 5 personas e integró la inteligencia artificial al flujo de trabajo.

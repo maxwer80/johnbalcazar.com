@@ -1,0 +1,47 @@
+<!doctype html><html lang="es-CO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guía de prompts para anuncios con IA · Recurso gratis de John Balcázar</title>
+<meta name="description" content="Guía gratis de John Balcázar para pedirle a la IA fotos y videos de anuncios que salgan como los imagina: la regla de oro, la estructura del prompt y ejemplos."><meta name="author" content="John Balcázar">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap">
+<style>:root{--noche:#07090D;--borde:#1F2733;--hielo:#EEF1F6;--gris:#9AA6B6}*{box-sizing:border-box}body{margin:0;background:var(--noche);color:var(--hielo);font:17px/1.7 Inter,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 16px 80px}a{color:#8FB6E0}.top{display:flex;justify-content:space-between;font-size:14px;color:var(--gris);margin-bottom:48px}.top a{color:var(--hielo);text-decoration:none;font-weight:600}
+h1{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(40px,7vw,60px);line-height:1.05;margin:0 0 20px}h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:32px;margin:44px 0 12px}h3{font-size:18px;margin:28px 0 8px}
+p,li{color:#C9D2DE}table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15px}th,td{border:1px solid var(--borde);padding:10px;text-align:left;vertical-align:top}th{color:var(--hielo)}blockquote{margin:18px 0;padding:14px 18px;border-left:3px solid #8FB6E0;background:#0E1218;border-radius:0 12px 12px 0}code{background:#0E1218;padding:2px 6px;border-radius:6px}
+.cta{margin-top:56px;padding:28px;border:1px solid var(--borde);border-radius:18px;background:#0E1218}.cta a{display:inline-block;margin:8px 10px 0 0;padding:12px 20px;border-radius:99px;text-decoration:none;font-weight:600;background:var(--hielo);color:var(--noche)}.cta a.b2{background:none;color:var(--hielo);border:1px solid var(--borde)}</style></head>
+<body><main><div class="top"><a href="/">← John Balcázar</a><span>Recurso gratis</span></div>
+<h1>Guía de prompts para anuncios con IA</h1>
+<p>Esta guía es para Claude y también para ti. Explica cómo pedirle a la IA una foto o un video para que salga lo que tienes en la cabeza y no otra cosa.</p>
+<h2>La regla de oro: escribe lo que se ve</h2>
+<p>La IA no entiende «elegante», «épico» ni «que se vea profesional». Entiende cosas que se pueden ver.</p>
+<table><tr><th>Así no</th><th>Así sí</th></tr><tr><td>«Una escena tensa»</td><td>«La mujer se queda quieta, aprieta la taza con las dos manos, la luz entra solo por la ventana y le deja media cara en sombra»</td></tr><tr><td>«Un café que se vea delicioso»</td><td>«Primer plano de la taza, el vapor sube despacio, una gota de crema resbala por el borde, luz cálida de la mañana desde la izquierda»</td></tr><tr><td>«Cámara cinematográfica»</td><td>«La cámara avanza despacio hacia la taza, a la altura de la mesa»</td></tr></table>
+<h2>¿Por qué en inglés?</h2>
+<p>Los modelos de imagen y video aprendieron sobre todo con textos en inglés, así que lo entienden con más precisión. No necesitas saber inglés: Claude escribe el prompt en inglés y debajo te dice en español qué pide. Si quieres cambiar algo, díselo a Claude en español y él lo reescribe.</p>
+<h2>Paso 1: la imagen de inicio</h2>
+<p>Primero se hace una foto (Nano Banana, Seedream o Soul en Higgsfield) y después esa foto se anima. Así tú decides cómo se ve la escena antes de gastar créditos en video.</p>
+<p><b>Estructura del prompt de imagen:</b></p>
+<ol><li>Qué es y quién sale: persona (edad, rasgos, ropa) o producto.</li><li>Dónde está: el lugar, con dos o tres detalles reales.</li><li>La luz: de dónde viene y de qué color es (mañana, atardecer, lámpara cálida).</li><li>El encuadre: plano cerrado, medio o abierto; vertical 9:16 para redes.</li><li>El estilo: «foto realista tomada con celular» se ve más creíble que «foto de estudio perfecta».</li></ol>
+<p><b>Si sale tu producto:</b> sube la foto real como referencia y escribe en el prompt: <i>«the product is exactly the one in the reference image: same shape, same colors, same label»</i>. Escribe también el color y la forma en palabras. La IA a veces olvida lo que ve en la referencia.</p>
+<p><b>Ejemplo (panadería):</b></p>
+<p><code>`</code></p>
+<p>Realistic phone photo, vertical 9:16. A woman in her 50s with flour on her apron pulls a tray of golden bread rolls out of a stone oven in a small neighborhood bakery. Warm morning light comes through a side window on the left, steam rises from the bread. Medium shot, she looks at the bread, proud and calm. Wooden shelves with baskets in the background.</p>
+<p><code>`</code></p>
+<p><i>En español:</i> foto realista tipo celular, vertical. Una señora de unos 50 años con harina en el delantal saca del horno una bandeja de pan dorado, en una panadería de barrio. Luz cálida de la mañana desde la ventana de la izquierda y vapor saliendo del pan. Plano medio; ella mira el pan, orgullosa y tranquila. Al fondo, estantes de madera con canastas.</p>
+<h2>Paso 2: el video (Seedance 2.5 o Kling)</h2>
+<p><b>Pide escenas, no planos sueltos.</b> Una escena es una sola generación continua de 5 a 15 segundos. Si armas el anuncio con diez tomas de generaciones distintas, se notan saltos en la luz, la ropa y las caras. Describe la escena como el plano de un comercial de cine y deja que el modelo decida los cortes dentro de ella.</p>
+<p><b>Estructura del prompt de video:</b></p>
+<ol><li><b>Qué pasa:</b> una o dos frases con la acción principal, de principio a fin.</li><li><b>Referencias:</b> «the woman and the bakery are exactly as in the reference image».</li><li><b>Cámara:</b> cómo se mueve (avanza despacio, se queda quieta, sigue a la persona). Un solo movimiento por escena.</li><li><b>Actuación:</b> gestos pequeños y concretos. «Sonríe apenas con los ojos y respira antes de hablar» funciona mejor que «feliz».</li><li><b>Sonido:</b> el ambiente (horno, calle, cucharas) y, si alguien habla, la frase exacta entre comillas con el tono antes: <i>«In a warm, low voice, she says: "..."»</i>.</li><li><b>Formato:</b> duración, vertical 9:16, «designed for mobile: the subject centered and filling the height of the frame».</li></ol>
+<p><b>Ejemplo (panadería, 8 segundos):</b></p>
+<p><code>`</code></p>
+<p>The woman from the reference image pulls the tray of bread out of the stone oven, turns toward the camera and places it on the wooden counter. The camera slowly pushes in toward the bread as steam rises. She breaks one roll in half, the crumb is soft and airy. In a warm, calm voice she says: "Pan recién hecho, todos los días a las seis." Ambient sound: oven crackling, a spoon on a ceramic cup. Vertical 9:16, 8 seconds, designed for mobile, subject centered. The bakery and the woman stay exactly as in the reference image.</p>
+<p><code>`</code></p>
+<p><i>En español:</i> la señora saca el pan del horno, se voltea y lo pone en el mostrador. La cámara se acerca despacio al pan mientras sale el vapor. Parte un pan por la mitad y se ve la miga suave. Con voz cálida y tranquila dice: «Pan recién hecho, todos los días a las seis». Sonido del horno y de una cuchara en una taza. Vertical, 8 segundos.</p>
+<p>Fíjate en que la frase que dice la señora va en español, aunque el resto del prompt esté en inglés.</p>
+<h2>Lo que la IA hace bien y lo que hace mal</h2>
+<table><tr><th>Sale bien</th><th>Sale mal (evítalo o muéstralo de otra forma)</th></tr><tr><td>Una o dos personas, gestos pequeños</td><td>Multitudes, muchas personas haciendo cosas distintas</td></tr><tr><td>Producto girando, vapor, líquidos, luz</td><td>Letra pequeña de la etiqueta vista de cerca</td></tr><tr><td>Lugares reales: cocina, local, calle, finca</td><td>Manos haciendo trabajos finos (coser, escribir, tocar guitarra)</td></tr><tr><td>Antes y después</td><td>Deportes rápidos, peleas, bailes en grupo</td></tr><tr><td>Una frase corta dicha a cámara</td><td>Diálogos largos o varias personas hablando</td></tr></table>
+<p><b>Si tu etiqueta tiene letra pequeña:</b> no le pidas a la IA que la muestre de cerca, porque siempre la deforma. Muestra el producto a media distancia y deja el primer plano de la etiqueta para una foto real tuya en el montaje.</p>
+<h2>Cuánto cuesta (orientación)</h2>
+<p>Los precios cambian y dependen de tu plan. Antes de generar, mira el costo que te muestra la pantalla de Higgsfield. Como orientación:</p>
+<ul><li>Una foto cuesta pocos créditos. Haz 3 o 4 hasta que una te guste.</li><li>Un video en calidad de borrador cuesta varias veces menos que en HD. <b>Haz siempre el borrador primero</b>, revísalo con la lista de control y solo entonces paga la versión final.</li><li>Calcula 2 o 3 intentos por escena.</li></ul>
+<h2>Si algo sale mal, cambia una sola cosa</h2>
+<p>Cuando una toma falla, no reescribas todo el prompt. Cambia una sola cosa (la luz, el movimiento o la acción) y vuelve a generar. Así sabes qué fue lo que arregló el problema.</p>
+<div class="cta"><b>¿Quiere que su marca use la IA con estrategia?</b><p>Este recurso es parte de mi curso «Mercadeo con IA para tu negocio».</p><a href="https://curso.johnbalcazar.cloud/clase-gratis/">Ver la clase gratis</a><a class="b2" href="mailto:johnbfoto@gmail.com?subject=Quiero%20trabajar%20con%20John">Escribirme</a></div>
+<p style="color:var(--gris);font-size:13px;margin-top:40px">© 2026 John Balcázar · Puede compartirlo citando la fuente: johnbalcazar.com</p></main></body></html>

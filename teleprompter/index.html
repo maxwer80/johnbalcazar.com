@@ -93,7 +93,7 @@ body.limpio #mas{display:none}
 </div>
 
 <script>
-{
+(function(){"use strict";
 const $=id=>document.getElementById(id);
 const K='teleprompter-jb-v1';
 const ejemplo='Hola, este es un texto de ejemplo.\n\nBorra esto y pega tu propio guion.\n\nToca la pantalla para pausar o seguir. Usa el control de velocidad para leer más rápido o más despacio.';
@@ -191,7 +191,7 @@ vista.addEventListener('touchmove',e=>{if(toque===null)return;const d=e.touches[
 window.addEventListener('resize',pinta);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&andando)despierto()});
 aplica();
-}
+})();
 </script>
 </body>
 </html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Teleprompter</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{--bg:#0b0b0c;--fg:#f6f3ec;--dim:#9a968f;--acc:#e8b13a;--bar:#18181a;--btn:#2a2a2d;--txt:"Atkinson Hyperlegible",system-ui,-apple-system,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--txt);overflow:hidden;-webkit-tap-highlight-color:transparent}
+button,select,textarea,input{font-family:var(--txt)}
+button{font-weight:700;font-size:16px;background:var(--btn);color:var(--fg);border:0;border-radius:10px;padding:0 14px;min-height:44px;cursor:pointer}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pri{background:var(--acc);color:#111}
+#app{height:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+
+/* Editor */
+#editor{flex:1;display:flex;flex-direction:column;gap:12px;padding:16px;max-width:900px;width:100%;margin:0 auto;overflow:auto}
+#editor h1{font-size:clamp(28px,6vw,40px);line-height:1.05;margin:4px 0 0}
+#editor p{margin:0;color:var(--dim)}
+#guion{flex:1;min-height:220px;width:100%;resize:none;background:#141416;color:var(--fg);border:1px solid #2c2c30;border-radius:12px;padding:14px;font-size:18px;line-height:1.5}
+.fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#cuenta{color:var(--dim);font-size:14px;margin-left:auto}
+
+/* Lector */
+#lector{flex:1;display:none;flex-direction:column}
+body.leyendo #editor{display:none}
+body.leyendo #lector{display:flex}
+#vista{flex:1;position:relative;overflow:hidden;cursor:pointer}
+#marco{position:absolute;inset:0}
+#cinta{position:absolute;left:0;right:0;top:0;padding:0 var(--margen,6%);will-change:transform}
+#cinta p{margin:0 0 .7em;font-size:var(--tam,44px);line-height:1.3;font-weight:700;white-space:pre-wrap;overflow-wrap:break-word}
+#cinta .fin{color:var(--dim);font-size:calc(var(--tam,44px)*.45);padding-bottom:70vh}
+#linea{position:absolute;left:0;right:0;top:var(--alto,30%);border-top:2px solid var(--acc);opacity:.6;pointer-events:none}
+#linea::before{content:"";position:absolute;left:4px;top:-9px;border:8px solid transparent;border-left:12px solid var(--acc)}
+#conteo{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:30vmin;font-weight:700;color:var(--acc);background:rgba(0,0,0,.55)}
+#prog{height:3px;background:#222}#prog i{display:block;height:100%;width:0;background:var(--acc)}
+#panel{background:var(--bar);padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#panel label{display:flex;gap:8px;align-items:center;color:var(--dim);font-size:14px}
+#panel input[type=range]{width:120px;accent-color:var(--acc)}
+#play{min-width:120px}
+.on{background:#4a3c17;color:var(--acc)}
+#mas{display:contents}
+body.limpio #panel{padding-block:6px}
+body.limpio #mas{display:none}
+@media (max-width:600px){#panel input[type=range]{width:96px}#panel label span{display:none}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="app">
+  <section id="editor">
+    <h1>Teleprompter</h1>
+    <p>Pega tu guion, ajusta y pulsa Leer. El texto queda guardado en este dispositivo.</p>
+    <textarea id="guion" spellcheck="false" placeholder="Pega aquí tu guion..."></textarea>
+    <div class="fila">
+      <button class="pri" id="leer" type="button">Leer ▶</button>
+      <button id="pegar" type="button">Pegar</button>
+      <button id="limpiar" type="button">Borrar texto</button>
+      <span id="cuenta"></span>
+    </div>
+  </section>
+
+  <section id="lector">
+    <div id="vista">
+      <div id="marco"><div id="cinta"></div></div>
+      <div id="linea"></div>
+      <div id="conteo"></div>
+    </div>
+    <div id="prog"><i></i></div>
+    <div id="panel">
+      <button class="pri" id="play" type="button">▶ Arrancar</button>
+      <button id="atras" type="button" aria-label="Retroceder">⏪</button>
+      <button id="inicio" type="button">⟲ Inicio</button>
+      <label for="vel"><span>Velocidad</span> <input id="vel" type="range" min="5" max="150" value="40"></label>
+      <label for="tam"><span>Letra</span> <input id="tam" type="range" min="18" max="140" value="44"></label>
+      <div id="mas">
+        <label for="mar"><span>Margen</span> <input id="mar" type="range" min="0" max="30" value="6"></label>
+        <button id="espejo" type="button">Espejo</button>
+        <button id="volteo" type="button">Voltear</button>
+        <button id="conteoBtn" type="button">Cuenta 3 s</button>
+        <button id="full" type="button">Pantalla completa</button>
+        <button id="editar" type="button">✎ Editar</button>
+      </div>
+      <button id="ocultar" type="button" aria-label="Mostrar u ocultar controles">⋯</button>
+    </div>
+  </section>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const K='teleprompter-jb-v1';
+const ejemplo='Hola, este es un texto de ejemplo.\n\nBorra esto y pega tu propio guion.\n\nToca la pantalla para pausar o seguir. Usa el control de velocidad para leer más rápido o más despacio.';
+let st={guion:ejemplo,vel:40,tam:44,mar:6,espejo:false,volteo:false,conteo:true};
+try{Object.assign(st,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+const guarda=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+
+const guion=$('guion'),cinta=$('cinta'),vista=$('vista'),marco=$('marco'),play=$('play');
+let y=0,andando=false,ult=0,lock=null,timer=null;
+
+guion.value=st.guion;
+const cuenta=()=>{const p=guion.value.trim().split(/\s+/).filter(Boolean).length;$('cuenta').textContent=p+' palabras · unos '+Math.max(1,Math.round(p/150))+' min'};
+cuenta();
+guion.oninput=()=>{st.guion=guion.value;guarda();cuenta()};
+
+for(const k of ['vel','tam','mar']){$(k).value=st[k];$(k).oninput=e=>{st[k]=+e.target.value;guarda();aplica()}}
+
+function arma(){
+  cinta.textContent='';
+  const partes=st.guion.split(/\n\s*\n/).map(t=>t.trim()).filter(Boolean);
+  for(const t of partes){const p=document.createElement('p');p.textContent=t;cinta.appendChild(p)}
+  const f=document.createElement('p');f.className='fin';f.textContent='— fin —';cinta.appendChild(f);
+}
+const lineaY=()=>vista.clientHeight*0.3;
+function pinta(){
+  cinta.style.transform=`translateY(${lineaY()-y}px)`;
+  const max=Math.max(1,cinta.scrollHeight-vista.clientHeight*0.7);
+  $('prog').firstElementChild.style.width=Math.min(100,y/max*100)+'%';
+}
+function aplica(){
+  document.documentElement.style.setProperty('--tam',st.tam+'px');
+  document.documentElement.style.setProperty('--margen',st.mar+'%');
+  marco.style.transform=`scale(${st.espejo?-1:1},${st.volteo?-1:1})`;
+  $('linea').style.setProperty('--alto',st.volteo?'70%':'30%');
+  $('espejo').classList.toggle('on',st.espejo);
+  $('volteo').classList.toggle('on',st.volteo);
+  $('conteoBtn').classList.toggle('on',st.conteo);
+  pinta();
+}
+function paso(t){
+  if(!andando)return;
+  const dt=Math.min(.1,(t-ult)/1000);ult=t;
+  y+=dt*st.vel*Math.max(1,st.tam/44)*1.2;
+  const max=cinta.scrollHeight-vista.clientHeight*0.7;
+  if(y>=max){y=max;para()}
+  pinta();requestAnimationFrame(paso);
+}
+async function despierto(){try{lock=await navigator.wakeLock?.request('screen')}catch(e){}}
+function arranca(){
+  andando=true;play.textContent='❚❚ Pausa';ult=performance.now();despierto();requestAnimationFrame(paso);
+}
+function para(){
+  andando=false;clearInterval(timer);timer=null;$('conteo').style.display='none';play.textContent='▶ Arrancar';
+  try{lock?.release()}catch(e){}lock=null;
+}
+function alterna(){
+  if(andando||timer){para();return}
+  if(!st.conteo){arranca();return}
+  let n=3;const c=$('conteo');c.style.display='flex';c.textContent=n;
+  timer=setInterval(()=>{n--;if(n<=0){clearInterval(timer);timer=null;c.style.display='none';arranca()}else c.textContent=n},800);
+}
+
+$('leer').onclick=()=>{st.guion=guion.value;guarda();arma();y=0;document.body.classList.add('leyendo');aplica()};
+$('editar').onclick=()=>{para();document.body.classList.remove('leyendo');guion.focus()};
+$('pegar').onclick=async()=>{try{const t=await navigator.clipboard.readText();if(t){guion.value=t;guion.oninput()}}catch(e){guion.focus();guion.select()}};
+let respaldo=null;
+$('limpiar').onclick=e=>{
+  if(respaldo!==null){guion.value=respaldo;respaldo=null;e.target.textContent='Borrar texto'}
+  else{respaldo=guion.value;guion.value='';e.target.textContent='Deshacer'}
+  guion.oninput();
+};
+play.onclick=alterna;
+vista.onclick=alterna;
+$('inicio').onclick=()=>{y=0;pinta()};
+$('atras').onclick=()=>{y=Math.max(0,y-vista.clientHeight*0.3);pinta()};
+$('espejo').onclick=()=>{st.espejo=!st.espejo;guarda();aplica()};
+$('volteo').onclick=()=>{st.volteo=!st.volteo;guarda();aplica()};
+$('conteoBtn').onclick=()=>{st.conteo=!st.conteo;guarda();aplica()};
+$('full').onclick=()=>{const d=document.documentElement;(d.requestFullscreen||d.webkitRequestFullscreen)?.call(d)?.catch?.(()=>{})};
+$('ocultar').onclick=()=>document.body.classList.toggle('limpio');
+document.addEventListener('keydown',e=>{
+  if(!document.body.classList.contains('leyendo'))return;
+  if(e.code==='Space'){e.preventDefault();alterna()}
+  else if(e.key==='ArrowUp'){st.vel=Math.min(150,st.vel+5);$('vel').value=st.vel;guarda()}
+  else if(e.key==='ArrowDown'){st.vel=Math.max(5,st.vel-5);$('vel').value=st.vel;guarda()}
+  else if(e.key==='ArrowLeft'){$('atras').click()}
+  else if(e.key==='Escape'){$('editar').click()}
+});
+let toque=null;
+vista.addEventListener('touchstart',e=>{toque=e.touches[0].clientY},{passive:true});
+vista.addEventListener('touchmove',e=>{if(toque===null)return;const d=e.touches[0].clientY-toque;toque=e.touches[0].clientY;y=Math.max(0,y-d*(st.volteo?-1:1));pinta()},{passive:true});
+window.addEventListener('resize',pinta);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&andando)despierto()});
+aplica();
+}
+</script>
+</body>
+</html>

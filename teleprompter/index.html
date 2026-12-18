@@ -105,6 +105,7 @@ const guion=$('guion'),cinta=$('cinta'),vista=$('vista'),marco=$('marco'),play=$
 let y=0,andando=false,ult=0,lock=null,timer=null;
 
 guion.value=st.guion;
+(function(){var m=/[?&]libreto=([a-z0-9-]+)/i.exec(location.search);if(!m)return;var x=new XMLHttpRequest();x.open('GET','libretos/'+m[1]+'.txt?t='+Date.now());x.onload=function(){if(x.status===200&&x.responseText){st.guion=x.responseText;guion.value=st.guion;guarda();cuenta()}};x.send()})();
 const cuenta=()=>{const p=guion.value.trim().split(/\s+/).filter(Boolean).length;$('cuenta').textContent=p+' palabras · unos '+Math.max(1,Math.round(p/150))+' min'};
 cuenta();
 guion.oninput=()=>{st.guion=guion.value;guarda();cuenta()};
